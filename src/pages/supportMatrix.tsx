@@ -100,6 +100,7 @@ export function Component() {
               <th className="text-end" style={{ width: '10%' }}>
                 # of Releases
               </th>
+              <th className="text-center">Supported?</th>
               <th>Appx. End of Support</th>
             </tr>
           </thead>
@@ -126,15 +127,18 @@ export function Component() {
               return (
                 <tr key={version}>
                   <td className="text-end">{version}</td>
-                  <td className="text-center">
+                  <td
+                    aria-description={lts ? 'Yes' : 'No'}
+                    className="text-center"
+                    title={lts ? 'Yes' : 'No'}
+                  >
                     <FontAwesomeIcon
                       color={lts ? 'rgb(42, 161, 152)' : 'rgb(211, 54, 130)'}
                       icon={lts ? faCheckCircle : faMinusCircle}
-                    />{' '}
-                    {lts ? 'Yes' : 'No'}
+                    />
                   </td>
                   <td className="text-end">{versions.length}</td>
-                  <td>
+                  <td className="text-center">
                     <FontAwesomeIcon
                       className="me-1"
                       color={
@@ -148,6 +152,8 @@ export function Component() {
                           : faMinusCircle
                       }
                     />
+                  </td>
+                  <td>
                     {format(endOfSupport, 'yyyy-MM-dd')} (
                     {formatDistanceToNow(endOfSupport, { addSuffix: true })})
                   </td>
